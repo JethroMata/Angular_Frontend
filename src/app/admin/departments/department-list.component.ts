@@ -14,7 +14,7 @@ export class DepartmentListComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private departmentService: DepartmentService
+    private departmentService: DepartmentService,
   ) {}
 
   ngOnInit(): void {

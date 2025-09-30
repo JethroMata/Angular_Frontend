@@ -1,0 +1,50 @@
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3>WORKFLOWS FOR EMPLOYEE {{ employeeId }}</h3>
+      <button class="btn btn-secondary btn-sm" (click)="backToEmployees()">Back to Employees</button>
+    </div>
+
+    <div *ngIf="loading" class="text-center p-3">
+      Loading workflow...
+    </div>
+
+    <table *ngIf="!loading && workflows.length > 0" class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Details</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let wf of workflows">
+          <td>{{ wf.type }}</td>
+          <td>{{ wf.details }}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'bg-warning text-dark': wf.status === 'Pending',
+                    'bg-success': wf.status === 'Completed',
+                    'bg-danger': wf.status === 'Cancelled'
+                  }">
+              {{ wf.status }}
+            </span>
+          </td>
+          <td>
+            <select class="form-select form-select-sm" [(ngModel)]="wf.status">
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!loading && workflows.length === 0" class="p-3 text-center">
+      No workflow records found.
+    </div>
+  </div>
+</div>

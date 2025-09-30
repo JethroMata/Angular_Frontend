@@ -76,11 +76,11 @@ tbody tr:hover {
   text-transform: uppercase;
 }
 .status-active {
-  background-color: #00ff22; /* Green */
+  background-color: #3bbb08b7; /* Green */
   color: white;
 }
 .status-inactive {
-  background-color: #dc3545; /* Red */
+  background-color: #ff0000; /* Red */
   color: white;
 }
 
